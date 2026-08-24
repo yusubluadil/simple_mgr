@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum
@@ -119,8 +120,8 @@ class Variant:
     specific_prices: List[SpecificPrice]
     images: List[Image]
     attribute_pairs: List[AttributePair]
-    barcode: Barcode = Barcode(ean_13=None, upc=None)
-    weight: Weight = Weight(value=None)
+    barcode: Barcode = field(default_factory=lambda: Barcode(ean_13=None, upc=None))
+    weight: Weight = field(default_factory=lambda: Weight(value=None))
 
 
 @dataclass
@@ -133,7 +134,6 @@ class Product:
     lang_id: Optional[str]
     meta_title: Optional[str]
     meta_description: Optional[str]
-    link_rewrite: Optional[str]
     price: Decimal
     cost: Decimal
     is_active: bool
@@ -150,6 +150,5 @@ class Product:
     link_rewrite: Optional[str]
     created_date: Optional[datetime]
     updated_date: Optional[datetime]
-    weight: Weight = Weight(value=None)
-    barcode: Barcode = Barcode(ean_13=None, upc=None)
-
+    weight: Weight = field(default_factory=lambda: Weight(value=None))
+    barcode: Barcode = field(default_factory=lambda: Barcode(ean_13=None, upc=None))

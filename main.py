@@ -1,3 +1,4 @@
+import os
 from cart import Cart
 from exporter import get_exporter
 from importer import get_importer
@@ -20,8 +21,8 @@ def process(source: Cart, target: Cart):
 if __name__ == "__main__":
     # extract the values FOR these variables from the command line options (flags)
     # python main.py --source_url http://source.com --source_token SOURCE --target_url http://target.com --target_token TARGET
-    source_url = None
-    source_token = None
+    source_url = os.getenv('SOURCE_URL')
+    source_token = os.getenv('SOURCE_TOKEN')
 
     target_url = None
     target_token = None
